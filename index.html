@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Engine Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-top: 30px;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .results {
+      margin-top: 30px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+    .result-item {
+      background: #1a1a1a;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    .result-item a {
+      color: #4da6ff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    .result-item a:hover {
+      text-decoration: underline;
+    }
+    .desc {
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Search Engine Sederhana</h1>
+  <input type="text" id="searchInput" placeholder="Ketik kata kunci...">
+  <button onclick="search()">Cari</button>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    const data = [
+      { title: 'Belajar HTML Dasar', url: 'https://www.w3schools.com/html/', desc: 'Panduan belajar HTML untuk pemula lengkap.' },
+      { title: 'Tutorial CSS', url: 'https://www.w3schools.com/css/', desc: 'Pelajari cara mempercantik tampilan web dengan CSS.' },
+      { title: 'JavaScript Introduction', url: 'https://www.w3schools.com/js/', desc: 'Dasar-dasar JavaScript untuk interaktivitas web.' },
+      { title: 'Belajar Web Programming', url: 'https://www.petanikode.com/', desc: 'Tutorial pemrograman web dari dasar hingga lanjutan.' },
+      { title: 'HTML Color Picker', url: 'https://www.w3schools.com/colors/colors_picker.asp', desc: 'Alat untuk memilih warna HTML dengan mudah.' },
+      { title: 'MDN Web Docs', url: 'https://developer.mozilla.org/', desc: 'Dokumentasi web developer dari Mozilla.' }
+    ];
+
+    function search() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+      if (query === '') return;
+
+      const results = data.filter(item => item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query));
+
+      if (results.length === 0) {
+        resultsDiv.innerHTML = '<p>Tidak ditemukan hasil untuk: <b>' + query + '</b></p>';
+        return;
+      }
+
+      results.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.innerHTML = `<a href="${item.url}" target="_blank">${item.title}</a><p class="desc">${item.desc}</p>`;
+        resultsDiv.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
